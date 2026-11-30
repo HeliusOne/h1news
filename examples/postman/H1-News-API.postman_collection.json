@@ -110,7 +110,7 @@
                 {
                   "key": "since",
                   "value": "",
-                  "description": "ISO lower bound",
+                  "description": "ISO lower bound. Ticker/collection queries with no lower bound (no date, since or since_id) default to the last 30 days",
                   "disabled": true
                 },
                 {
@@ -347,7 +347,7 @@
                 }
               ]
             },
-            "description": "Earnings news: results wires (GlobeNewswire Earnings), CNBC Earnings and\nearnings query feeds. Shorthand for /v1/news?category=earnings. For the\nupcoming earnings *calendar*, see /v1/earnings-calendar."
+            "description": "Earnings news: CNBC Earnings and\nearnings query feeds. Shorthand for /v1/news?category=earnings. For the\nupcoming earnings *calendar*, see /v1/earnings-calendar."
           }
         },
         {
@@ -828,6 +828,43 @@
               ]
             },
             "description": "Upcoming earnings calendar (via Finnhub). For earnings *news*, see\n/v1/news/earnings."
+          }
+        },
+        {
+          "name": "Economic Calendar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/economic-calendar?days=14",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "economic-calendar"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "14",
+                  "description": "Window from today (ET), in days; 0 = today only",
+                  "disabled": false
+                },
+                {
+                  "key": "importance",
+                  "value": "high",
+                  "description": "Comma-separated: high, medium, low. Omit for all.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Upcoming US economic releases from official schedules: BLS (CPI, jobs,\nPPI, JOLTS, ...), BEA (GDP, PCE, trade), Census (retail sales, housing\nstarts, durable goods, ...), DOL weekly jobless claims and FOMC rate\ndecisions.\n\nMajor releases carry `values`: the metric, its reference `period`, and\n`actual` (once released and published on FRED), `previous`, and\n`forecast`. Forecasts are model nowcasts, not consensus: Cleveland Fed\nfor CPI and PCE, Atlanta Fed GDPNow for GDP; null elsewhere. Other events\nhave `values: null`. Sources that fail are listed in `unavailable`; the\nrest are still returned."
           }
         },
         {

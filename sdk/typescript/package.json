@@ -1,6 +1,6 @@
 {
   "name": "@heliusone/h1news",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TypeScript client for the H1 News API \u2014 real-time, ticker-tagged, sentiment-scored financial news over REST and WebSocket.",
   "license": "MIT",
   "type": "module",

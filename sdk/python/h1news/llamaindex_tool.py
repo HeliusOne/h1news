@@ -22,7 +22,8 @@ from h1news.client import H1News
 class H1NewsToolSpec(BaseToolSpec):
     spec_functions = [
         "search_financial_news", "trading_halts", "sec_filings",
-        "market_sentiment", "top_mentioned_tickers", "earnings_calendar", "analyst_ratings",
+        "market_sentiment", "top_mentioned_tickers", "earnings_calendar", "economic_calendar",
+        "analyst_ratings",
     ]
 
     def __init__(self, api_key: str, base_url: str | None = None) -> None:
@@ -67,6 +68,10 @@ class H1NewsToolSpec(BaseToolSpec):
     def earnings_calendar(self, ticker: Optional[str] = None, days: int = 14) -> str:
         """Upcoming earnings dates, up to 60 days out."""
         return json.dumps(self.client.earnings_calendar(ticker, days))
+
+    def economic_calendar(self, days: int = 14, importance: Optional[str] = "high,medium") -> str:
+        """Upcoming US economic releases (BLS, BEA, Census, jobless claims, FOMC), up to 90 days out. importance: high | medium | low, comma-separated. Major releases include values: period, actual (once published), previous, and a Fed nowcast forecast for CPI, PCE and GDP."""
+        return json.dumps(self.client.economic_calendar(days, importance))
 
     def analyst_ratings(self, ticker: str) -> str:
         """Analyst buy/hold/sell recommendation trends."""
