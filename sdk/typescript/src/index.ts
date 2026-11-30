@@ -14,7 +14,7 @@
  * is the reference for shapes.
  */
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export const DEFAULT_BASE_URL = "https://api.heliusone.com";
 
 // ── types ─────────────────────────────────────────────────────────────────────
@@ -43,6 +43,46 @@ export interface Article {
   sentiment: { label: Sentiment; score: number };
   published_at: string;
   ingested_at: string;
+}
+
+export type Importance = "high" | "medium" | "low";
+
+/** Actual / previous / forecast for a major release. `forecast` is a Fed
+ * nowcast (Cleveland Fed for CPI and PCE, Atlanta Fed GDPNow for GDP), never
+ * consensus; null for other releases. `actual` is null until published. */
+export interface EconomicValues {
+  metric: string;
+  unit: string;
+  period: string;
+  actual: number | null;
+  previous: number | null;
+  forecast: number | null;
+  forecast_source: string | null;
+}
+
+export interface EconomicEvent {
+  id: string;
+  title: string;
+  agency: "BLS" | "BEA" | "Census" | "DOL" | "Federal Reserve" | (string & {});
+  country: string;
+  /** UTC, ISO 8601 */
+  datetime: string;
+  /** US Eastern calendar date and time of the release */
+  date: string;
+  time_et: string;
+  importance: Importance;
+  url: string;
+  period?: string;
+  values: EconomicValues | null;
+}
+
+export interface EconomicCalendar {
+  from: string;
+  days: number;
+  count: number;
+  /** Upstream sources that failed for this response; the rest are still returned. */
+  unavailable: string[];
+  results: EconomicEvent[];
 }
 
 export interface NewsPage {
@@ -234,6 +274,8 @@ export class H1News {
   sentiment(params: { ticker?: string; date?: DatePreset } = {}) { return this.get<{ ticker: string | null; window: string; daily: { date: string; total: number; positive: number; negative: number; neutral: number; avg_score: number }[] }>("/v1/sentiment", params); }
   /** GET /v1/earnings-calendar */
   earningsCalendar(params: { ticker?: string; days?: number } = {}) { return this.get<{ from: string; days: number; count: number; results: Record<string, unknown>[] }>("/v1/earnings-calendar", params); }
+  /** GET /v1/economic-calendar — upcoming US releases (BLS, BEA, Census, jobless claims, FOMC). */
+  economicCalendar(params: { days?: number; importance?: Importance | Importance[] } = {}) { return this.get<EconomicCalendar>("/v1/economic-calendar", params); }
   /** GET /v1/ratings */
   ratings(ticker: string) { return this.get<Record<string, unknown>>("/v1/ratings", { ticker }); }
   /** GET /v1/sundown-digest — cached daily; generating needs your Anthropic key. */

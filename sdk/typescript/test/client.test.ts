@@ -56,3 +56,17 @@ test("sundownDigest sends the Anthropic key only when given", async () => {
   await c.sundownDigest({ anthropicKey: "ak" });
   assert.deepEqual(seen, [undefined, "ak"]);
 });
+
+test("economicCalendar() sends days and joins importance levels", async () => {
+  let seen = "";
+  const c = new H1News({ apiKey: "k", fetch: fakeFetch((url) => {
+    seen = url;
+    return json(200, { from: "2026-11-30", days: 30, count: 0, unavailable: [], results: [] });
+  }) });
+  const cal = await c.economicCalendar({ days: 30, importance: ["high", "medium"] });
+  const u = new URL(seen);
+  assert.equal(u.pathname, "/v1/economic-calendar");
+  assert.equal(u.searchParams.get("days"), "30");
+  assert.equal(u.searchParams.get("importance"), "high,medium");
+  assert.deepEqual(cal.unavailable, []);
+});

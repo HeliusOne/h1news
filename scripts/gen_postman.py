@@ -19,12 +19,12 @@ OUT = "examples/postman/H1-News-API.postman_collection.json"
 EXAMPLES = {
     "ticker": "AAPL", "category": "earnings", "sentiment": "negative", "date": "last7days",
     "limit": "10", "search": "guidance", "form": "8-K", "source": "Federal Reserve",
-    "region": "us", "language": "en", "days": "14", "active_only": "true",
+    "region": "us", "language": "en", "days": "14", "active_only": "true", "importance": "high",
 }
 FOLDERS = [
     ("News", ["/v1/news", "/v1/news/general", "/v1/news/earnings", "/v1/news/halts", "/v1/news/filings",
               "/v1/news/macro", "/v1/news/category/{category}", "/v1/news/{article_id}"]),
-    ("Analytics", ["/v1/sentiment", "/v1/top-mentioned", "/v1/earnings-calendar", "/v1/ratings", "/v1/sundown-digest"]),
+    ("Analytics", ["/v1/sentiment", "/v1/top-mentioned", "/v1/earnings-calendar", "/v1/economic-calendar", "/v1/ratings", "/v1/sundown-digest"]),
     ("Reference", ["/v1/tickers", "/v1/sources", "/v1/categories", "/v1/usage", "/health"]),
     ("Stream", ["/v1/stream/token"]),
 ]

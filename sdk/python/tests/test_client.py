@@ -109,3 +109,29 @@ async def test_async_client_shares_the_endpoint_table() -> None:
     c._http = httpx.AsyncClient(base_url="https://api.test", transport=httpx.MockTransport(handler))
     assert await c.halts("TSLA") == {"results": []}
     await c.aclose()
+
+
+def test_economic_calendar_sends_days_and_joins_importance() -> None:
+    seen = {}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        seen["url"] = req.url
+        return httpx.Response(200, json={"from": "2026-11-30", "days": 30, "count": 0,
+                                         "unavailable": [], "results": []})
+
+    out = _client(handler).economic_calendar(days=30, importance=["high", "medium"])
+    assert seen["url"].path == "/v1/economic-calendar"
+    assert seen["url"].params["days"] == "30"
+    assert seen["url"].params["importance"] == "high,medium"
+    assert out["unavailable"] == []
+
+
+def test_economic_calendar_accepts_a_single_importance_string() -> None:
+    seen = {}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        seen["params"] = dict(req.url.params)
+        return httpx.Response(200, json={"results": []})
+
+    _client(handler).economic_calendar(importance="high")
+    assert seen["params"] == {"importance": "high"}

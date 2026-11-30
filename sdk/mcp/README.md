@@ -47,6 +47,7 @@ Same shape — a stdio server started with the `h1news-mcp` command and `H1NEWS_
 | `market_sentiment` | Daily positive / negative / neutral counts for a ticker or the market |
 | `top_mentioned` | Attention ranking of tickers |
 | `earnings_calendar`, `analyst_ratings` | Upcoming reports; buy / hold / sell trends |
+| `economic_calendar` | Upcoming US releases (CPI, jobs, GDP, PCE, retail sales, claims, FOMC) with actual, previous and Fed nowcasts |
 | `sundown_digest` | End-of-day recap (set `ANTHROPIC_API_KEY` to generate a fresh one) |
 | `list_sources`, `lookup_ticker`, `usage` | Reference and quota |
 

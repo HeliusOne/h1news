@@ -23,6 +23,7 @@ await news.news({ search: "guidance AND raise", date: "last30days" });
 await news.sentiment({ ticker: "TSLA", date: "last7days" });
 await news.topMentioned({ date: "today", limit: 10 });
 await news.earningsCalendar({ days: 14 });
+await news.economicCalendar({ days: 30, importance: ["high", "medium"] });  // typed EconomicEvent[]
 await news.ratings("NVDA");
 
 for await (const a of news.iterNews({ ticker: "AAPL", date: "last30days" }, { maxItems: 1000 })) { /* … */ }

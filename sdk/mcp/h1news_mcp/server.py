@@ -32,7 +32,9 @@ mcp = FastMCP(
         "Real-time financial news from 135+ sources, tagged with tickers and scored "
         "for sentiment. Use search_news for anything general; ticker_news for one "
         "symbol; trading_halts, sec_filings and regulatory_actions for event feeds; "
-        "market_sentiment and top_mentioned for aggregates. Dates are presets: today, "
+        "market_sentiment and top_mentioned for aggregates; economic_calendar for "
+        "upcoming US data releases and their actual / previous / forecast numbers. "
+        "Dates are presets: today, "
         "yesterday, last7days, last30days. Times are UTC."
     ),
 )
@@ -161,6 +163,19 @@ def top_mentioned(date: str = "today", limit: int = 20) -> str:
 def earnings_calendar(ticker: Optional[str] = None, days: int = 14) -> str:
     """Upcoming earnings dates (up to 60 days), with EPS estimates when known."""
     return _guard(lambda: json.dumps(client().earnings_calendar(ticker, max(1, min(days, 60)))))
+
+
+@mcp.tool()
+def economic_calendar(days: int = 14, importance: Optional[str] = "high,medium") -> str:
+    """Upcoming US economic releases — BLS (CPI, jobs, PPI, JOLTS), BEA (GDP,
+    PCE, trade), Census (retail sales, housing, durable goods), weekly jobless
+    claims and FOMC decisions — up to 90 days out, rated high / medium / low.
+    importance: comma-separated levels, or empty for all. Major releases carry
+    `values`: metric, reference period, actual (once published), previous, and
+    `forecast` — a Fed nowcast for CPI, PCE (Cleveland Fed) and GDP (Atlanta Fed
+    GDPNow), never consensus. Times are UTC; `time_et` is US Eastern."""
+    return _guard(lambda: json.dumps(client().economic_calendar(
+        max(0, min(days, 90)), importance or None)))
 
 
 @mcp.tool()

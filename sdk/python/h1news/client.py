@@ -22,7 +22,7 @@ from urllib.parse import urlencode
 
 import httpx
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 DEFAULT_BASE_URL = "https://api.heliusone.com"
 USER_AGENT = f"h1news-python/{__version__}"
@@ -208,6 +208,10 @@ class _Endpoints:
         return "/v1/earnings-calendar", _encode({"ticker": ticker, "days": days})
 
     @staticmethod
+    def economic_calendar(days: int | None = None, importance: str | Sequence[str] | None = None):
+        return "/v1/economic-calendar", _encode({"days": days, "importance": importance})
+
+    @staticmethod
     def ratings(ticker: str):
         return "/v1/ratings", _encode({"ticker": ticker})
 
@@ -350,6 +354,14 @@ class H1News:
     def earnings_calendar(self, ticker: str | None = None, days: int | None = None) -> dict:
         """GET /v1/earnings-calendar — upcoming earnings dates."""
         return self._get(*_Endpoints.earnings_calendar(ticker, days))
+
+    def economic_calendar(self, days: int | None = None,
+                          importance: str | Sequence[str] | None = None) -> dict:
+        """GET /v1/economic-calendar — upcoming US releases (BLS, BEA, Census,
+        jobless claims, FOMC). `importance` is "high", "medium", "low" or a list.
+        Major releases carry `values`: period, actual (once published),
+        previous, and a Fed nowcast `forecast` for CPI, PCE and GDP."""
+        return self._get(*_Endpoints.economic_calendar(days, importance))
 
     def ratings(self, ticker: str) -> dict:
         """GET /v1/ratings — analyst buy/hold/sell trends."""
@@ -506,6 +518,9 @@ class AsyncH1News:
 
     async def earnings_calendar(self, ticker=None, days=None) -> dict:
         return await self._get(*_Endpoints.earnings_calendar(ticker, days))
+
+    async def economic_calendar(self, days=None, importance=None) -> dict:
+        return await self._get(*_Endpoints.economic_calendar(days, importance))
 
     async def ratings(self, ticker: str) -> dict:
         return await self._get(*_Endpoints.ratings(ticker))

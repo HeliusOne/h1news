@@ -85,11 +85,16 @@ def h1news_tools(api_key: str, *, base_url: str | None = None) -> list:
         return json.dumps(client.earnings_calendar(ticker, days))
 
     @tool
+    def economic_calendar(days: int = 14, importance: Optional[str] = "high,medium") -> str:
+        """Upcoming US economic releases (BLS, BEA, Census, jobless claims, FOMC), up to 90 days out. importance: high | medium | low, comma-separated. Major releases include values: period, actual (once published), previous, and a Fed nowcast forecast for CPI, PCE and GDP."""
+        return json.dumps(client.economic_calendar(days, importance))
+
+    @tool
     def analyst_ratings(ticker: str) -> str:
         """Analyst buy / hold / sell recommendation trends for a ticker."""
         return json.dumps(client.ratings(ticker))
 
     return [
         search_financial_news, trading_halts, sec_filings, market_sentiment,
-        top_mentioned_tickers, earnings_calendar, analyst_ratings,
+        top_mentioned_tickers, earnings_calendar, economic_calendar, analyst_ratings,
     ]

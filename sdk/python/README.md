@@ -32,6 +32,7 @@ news.news(search="guidance AND raise", date="last30days")
 news.sentiment("TSLA", date="last7days")
 news.top_mentioned(date="today", limit=10)
 news.earnings_calendar(days=14)
+news.economic_calendar(days=30, importance=["high", "medium"])   # CPI, jobs, GDP, FOMC … with actual / previous / nowcast
 news.ratings("NVDA")
 news.sundown_digest(anthropic_key="sk-ant-...")        # cached daily; your key is used once
 
@@ -67,7 +68,7 @@ from h1news.langchain_tool import h1news_tools          # pip install "h1news[la
 from h1news.llamaindex_tool import H1NewsToolSpec       # pip install "h1news[llamaindex]"
 ```
 
-Seven tools each — search, halts, filings, sentiment, top-mentioned, earnings calendar, ratings — returning compact JSON a model reads in a few hundred tokens. For Claude Desktop, Cursor or any MCP client, see [`sdk/mcp`](../mcp).
+Eight tools each — search, halts, filings, sentiment, top-mentioned, earnings calendar, economic calendar, ratings — returning compact JSON a model reads in a few hundred tokens. For Claude Desktop, Cursor or any MCP client, see [`sdk/mcp`](../mcp).
 
 ## Plans
 
